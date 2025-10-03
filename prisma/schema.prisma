@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  totalamount Float 
+  status Status @default(PENDING)  
+  products Json
+}
+
+enum Status {
+  PENDING
+  SHIPPED
+  DELIVERED
+  CANCELED
+}
+
+type Product {
+  name String
+  price Float
+  quantity Int
+}
